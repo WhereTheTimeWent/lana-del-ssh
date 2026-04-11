@@ -206,15 +206,14 @@ public partial class SettingsViewModel : ViewModelBase
         await _settingsService.SaveAsync(_cachedSettings).ConfigureAwait(false);
     }
 
-    public async Task SaveWindowSizeAsync(double width, double height)
+    public async Task SaveWindowBoundsAsync(double width, double height, int x, int y)
     {
         _cachedSettings.WindowWidth = width;
         _cachedSettings.WindowHeight = height;
+        _cachedSettings.WindowX = x;
+        _cachedSettings.WindowY = y;
         await _settingsService.SaveAsync(_cachedSettings).ConfigureAwait(false);
     }
-
-    public (double Width, double Height) GetSavedWindowSize() =>
-        (_cachedSettings.WindowWidth, _cachedSettings.WindowHeight);
 
     public async Task ResetWindowSizeAsync()
     {

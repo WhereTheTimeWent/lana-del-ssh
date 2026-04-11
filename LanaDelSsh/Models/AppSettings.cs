@@ -16,6 +16,8 @@ public class AppSettings
 
     public double WindowWidth { get; set; } = 550;
     public double WindowHeight { get; set; } = 620;
+    public int? WindowX { get; set; } = null;
+    public int? WindowY { get; set; } = null;
 
     /// <summary>Custom Linux terminal executable (e.g. "kitty"). When set, takes precedence over built-in candidates.</summary>
     public string? LinuxTerminal { get; set; } = null;

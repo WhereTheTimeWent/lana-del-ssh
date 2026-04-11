@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
@@ -46,12 +47,20 @@ public partial class App : Application
             var mainVm = new MainWindowViewModel(
                 quickConnectVm, savedConnectionsVm, settingsVm, settingsService);
 
-            desktop.MainWindow = new MainWindow
+            var mainWindow = new MainWindow
             {
                 DataContext = mainVm,
                 Width = settings.WindowWidth,
-                Height = settings.WindowHeight
+                Height = settings.WindowHeight,
             };
+
+            if (settings.WindowX.HasValue && settings.WindowY.HasValue)
+            {
+                mainWindow.WindowStartupLocation = WindowStartupLocation.Manual;
+                mainWindow.Position = new PixelPoint(settings.WindowX.Value, settings.WindowY.Value);
+            }
+
+            desktop.MainWindow = mainWindow;
         }
 
         base.OnFrameworkInitializationCompleted();

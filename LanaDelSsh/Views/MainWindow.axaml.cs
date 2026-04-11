@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -25,25 +26,45 @@ public partial class MainWindow : Window
         Loaded += OnLoaded;
         SetupDragDrop();
         SetupPortInput();
-
     }
 
     private async void OnLoaded(object? sender, RoutedEventArgs e)
     {
         if (DataContext is MainWindowViewModel vm)
-        {
             await vm.InitializeAsync();
-            var (w, h) = vm.Settings.GetSavedWindowSize();
-            Width = w;
-            Height = h;
-        }
     }
 
-    protected override void OnClosed(System.EventArgs e)
+    protected override void OnOpened(EventArgs e)
     {
-        base.OnClosed(e);
+        base.OnOpened(e);
+        ClampPositionToScreen();
+    }
+
+    private void ClampPositionToScreen()
+    {
+        // Use the screen that contains (or is nearest to) the restored position.
+        // This handles disconnected monitors and resolution/DPI changes.
+        var screen = Screens.ScreenFromPoint(Position) ?? Screens.Primary;
+        if (screen is null) return;
+
+        var workArea = screen.WorkingArea;
+        var scaling = screen.Scaling;
+
+        var winW = (int)(Width * scaling);
+        var winH = (int)(Height * scaling);
+
+        var x = Math.Max(workArea.X, Math.Min(Position.X, workArea.X + workArea.Width - winW));
+        var y = Math.Max(workArea.Y, Math.Min(Position.Y, workArea.Y + workArea.Height - winH));
+
+        if (x != Position.X || y != Position.Y)
+            Position = new PixelPoint(x, y);
+    }
+
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        base.OnClosing(e);
         if (Vm?.Settings is not null)
-            _ = Vm.Settings.SaveWindowSizeAsync(Width, Height);
+            _ = Vm.Settings.SaveWindowBoundsAsync(Width, Height, Position.X, Position.Y);
     }
 
     private MainWindowViewModel? Vm => DataContext as MainWindowViewModel;
@@ -85,7 +106,7 @@ public partial class MainWindow : Window
             await ConnectSafeAsync(() => Vm.QuickConnect.ConnectAsync(), () => Vm.QuickConnect.LastLaunchedProcess);
     }
 
-private async void OnQuickConnectKeyDown(object? sender, KeyEventArgs e)
+    private async void OnQuickConnectKeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter && Vm?.QuickConnect is not null)
             await ConnectSafeAsync(() => Vm.QuickConnect.ConnectAsync(), () => Vm.QuickConnect.LastLaunchedProcess);
@@ -348,11 +369,11 @@ private async void OnQuickConnectKeyDown(object? sender, KeyEventArgs e)
         var listBox = this.FindControl<ListBox>("ConnectionListBox");
         if (listBox is null) return;
 
-        listBox.AddHandler(PointerPressedEvent,  OnListPointerPressed,   handledEventsToo: true);
-        listBox.AddHandler(PointerReleasedEvent, OnListPointerReleased,  handledEventsToo: true);
-        listBox.AddHandler(PointerMovedEvent,    OnListPointerMoved,     handledEventsToo: true);
-        listBox.AddHandler(DragDrop.DropEvent,   OnListDrop,             handledEventsToo: true);
-        listBox.AddHandler(DragDrop.DragOverEvent, OnListDragOver,       handledEventsToo: true);
+        listBox.AddHandler(PointerPressedEvent, OnListPointerPressed, handledEventsToo: true);
+        listBox.AddHandler(PointerReleasedEvent, OnListPointerReleased, handledEventsToo: true);
+        listBox.AddHandler(PointerMovedEvent, OnListPointerMoved, handledEventsToo: true);
+        listBox.AddHandler(DragDrop.DropEvent, OnListDrop, handledEventsToo: true);
+        listBox.AddHandler(DragDrop.DragOverEvent, OnListDragOver, handledEventsToo: true);
     }
 
     private bool _isDragging;

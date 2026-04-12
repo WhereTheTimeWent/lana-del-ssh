@@ -27,7 +27,7 @@ public partial class SettingsDialog : Window
 
     private async void OnBrowseConnectionsFileClick(object? sender, RoutedEventArgs e)
     {
-        var topLevel = TopLevel.GetTopLevel(this);
+        var topLevel = GetTopLevel(this);
         if (topLevel is null || DataContext is not SettingsViewModel vm) return;
 
         var folders = await topLevel.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
@@ -50,7 +50,7 @@ public partial class SettingsDialog : Window
         if (destinationExists && localHasData)
         {
             // Both files have data — ask which to keep
-            var loc = LanaDelSsh.Localization.Loc.Instance;
+            var loc = Localization.Loc.Instance;
             var folderName = new System.IO.DirectoryInfo(folder).Name;
             var keepExistingLabel = string.Format(loc.Settings_ConnectionsFile_KeepExisting, folderName);
             var box = MessageBoxManager.GetMessageBoxCustom(new MessageBoxCustomParams
@@ -101,7 +101,7 @@ public partial class SettingsDialog : Window
 
     private async void OnGitHubClick(object? sender, RoutedEventArgs e)
     {
-        var topLevel = TopLevel.GetTopLevel(this);
+        var topLevel = GetTopLevel(this);
         if (topLevel is not null)
             await topLevel.Launcher.LaunchUriAsync(new Uri("https://github.com/WhereTheTimeWent/LanaDelSsh"));
     }

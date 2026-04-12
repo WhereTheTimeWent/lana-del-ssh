@@ -342,12 +342,12 @@ public partial class MainWindow : Window
 
     private void FocusListBox()
     {
-        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        Dispatcher.UIThread.Post(() =>
         {
             var idx = ConnectionListBox.SelectedIndex;
             var item = idx >= 0 ? ConnectionListBox.ContainerFromIndex(idx) as ListBoxItem : null;
             (item ?? (Control)ConnectionListBox).Focus();
-        }, Avalonia.Threading.DispatcherPriority.Background);
+        }, DispatcherPriority.Background);
     }
 
     // ─── Settings / Close ────────────────────────────────────────────────────
@@ -388,7 +388,7 @@ public partial class MainWindow : Window
     private void OnListPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         _dragStartPoint = e.GetPosition(sender as Control);
-        _dragPressTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
+        _dragPressTimestamp = Stopwatch.GetTimestamp();
         _isDragging = false;
 
         var listBox = sender as ListBox;
@@ -407,8 +407,8 @@ public partial class MainWindow : Window
         if (_dragFromIndex < 0 || _isDragging) return;
 
         // Require the pointer to have been held long enough to distinguish drag from a quick click
-        var elapsedMs = (System.Diagnostics.Stopwatch.GetTimestamp() - _dragPressTimestamp)
-                        * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        var elapsedMs = (Stopwatch.GetTimestamp() - _dragPressTimestamp)
+                        * 1000.0 / Stopwatch.Frequency;
         if (elapsedMs < DragMinHoldMs) return;
 
         var pos = e.GetPosition(sender as Control);

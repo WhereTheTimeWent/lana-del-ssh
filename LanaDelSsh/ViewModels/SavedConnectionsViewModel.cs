@@ -117,7 +117,7 @@ public partial class SavedConnectionsViewModel : ViewModelBase
         var index = Connections.IndexOf(SelectedConnection);
         Connections.Remove(SelectedConnection);
         SelectedConnection = Connections.Count > 0
-            ? Connections[System.Math.Min(index, Connections.Count - 1)]
+            ? Connections[Math.Min(index, Connections.Count - 1)]
             : null;
         await PersistAsync().ConfigureAwait(false);
     }

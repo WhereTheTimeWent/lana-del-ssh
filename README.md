@@ -10,12 +10,12 @@
 
 | Platform | Installer |
 |---|---|
-| Windows x64 | [LanaDelSsh-win-x64-Setup.exe](https://github.com/WhereTheTimeWent/LanaDelSsh/releases/latest/download/LanaDelSsh-win-x64-Setup.exe) |
-| Windows ARM64 | [LanaDelSsh-win-arm64-Setup.exe](https://github.com/WhereTheTimeWent/LanaDelSsh/releases/latest/download/LanaDelSsh-win-arm64-Setup.exe) |
-| macOS Apple Silicon | [LanaDelSsh-osx-arm64-Setup.pkg](https://github.com/WhereTheTimeWent/LanaDelSsh/releases/latest/download/LanaDelSsh-osx-arm64-Setup.pkg) |
-| macOS Intel | [LanaDelSsh-osx-x64-Setup.pkg](https://github.com/WhereTheTimeWent/LanaDelSsh/releases/latest/download/LanaDelSsh-osx-x64-Setup.pkg) |
-| Linux x64 | [LanaDelSsh-linux-x64.AppImage](https://github.com/WhereTheTimeWent/LanaDelSsh/releases/latest/download/LanaDelSsh-linux-x64.AppImage) |
-| Linux ARM64 | [LanaDelSsh-linux-arm64.AppImage](https://github.com/WhereTheTimeWent/LanaDelSsh/releases/latest/download/LanaDelSsh-linux-arm64.AppImage) |
+| Windows x64 | [LanaDelSsh-win-x64-Setup.exe](https://github.com/WhereTheTimeWent/lana-del-ssh/releases/latest/download/LanaDelSsh-win-x64-Setup.exe) |
+| Windows ARM64 | [LanaDelSsh-win-arm64-Setup.exe](https://github.com/WhereTheTimeWent/lana-del-ssh/releases/latest/download/LanaDelSsh-win-arm64-Setup.exe) |
+| macOS Apple Silicon | [LanaDelSsh-osx-arm64-Setup.pkg](https://github.com/WhereTheTimeWent/lana-del-ssh/releases/latest/download/LanaDelSsh-osx-arm64-Setup.pkg) |
+| macOS Intel | [LanaDelSsh-osx-x64-Setup.pkg](https://github.com/WhereTheTimeWent/lana-del-ssh/releases/latest/download/LanaDelSsh-osx-x64-Setup.pkg) |
+| Linux x64 | [LanaDelSsh-linux-x64.AppImage](https://github.com/WhereTheTimeWent/lana-del-ssh/releases/latest/download/LanaDelSsh-linux-x64.AppImage) |
+| Linux ARM64 | [LanaDelSsh-linux-arm64.AppImage](https://github.com/WhereTheTimeWent/lana-del-ssh/releases/latest/download/LanaDelSsh-linux-arm64.AppImage) |
 
 > **Auto-updates:** Once installed, Lana Del Ssh checks for updates silently on startup and applies them automatically on the next launch. Auto-updates can be disabled in the Settings.
 

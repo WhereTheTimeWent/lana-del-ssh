@@ -45,7 +45,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         try
         {
-            var mgr = new UpdateManager(new GithubSource("https://github.com/WhereTheTimeWent/LanaDelSsh", null, false));
+            var mgr = new UpdateManager(new GithubSource("https://github.com/WhereTheTimeWent/lana-del-ssh", null, false));
             if (!mgr.IsInstalled)
                 return;
 

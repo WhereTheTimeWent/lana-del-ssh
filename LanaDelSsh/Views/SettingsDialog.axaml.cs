@@ -103,7 +103,7 @@ public partial class SettingsDialog : Window
     {
         var topLevel = GetTopLevel(this);
         if (topLevel is not null)
-            await topLevel.Launcher.LaunchUriAsync(new Uri("https://github.com/WhereTheTimeWent/LanaDelSsh"));
+            await topLevel.Launcher.LaunchUriAsync(new Uri("https://github.com/WhereTheTimeWent/lana-del-ssh"));
     }
 
     private void OnResetWindowSizeClick(object? sender, RoutedEventArgs e)

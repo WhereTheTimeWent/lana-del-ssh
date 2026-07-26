@@ -50,7 +50,7 @@ public partial class SettingsViewModel : ViewModelBase
     {
         try
         {
-            var mgr = new UpdateManager(new GithubSource("https://github.com/WhereTheTimeWent/LanaDelSsh", null, false));
+            var mgr = new UpdateManager(new GithubSource("https://github.com/WhereTheTimeWent/lana-del-ssh", null, false));
             return mgr.IsInstalled ? $"v{mgr.CurrentVersion}" : string.Empty;
         }
         catch { return string.Empty; }

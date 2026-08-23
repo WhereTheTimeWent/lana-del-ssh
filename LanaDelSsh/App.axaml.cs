@@ -1,14 +1,12 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using LanaDelSsh.Models;
 using LanaDelSsh.Services;
 using LanaDelSsh.ViewModels;
 using LanaDelSsh.Views;
-using System.Linq;
 
 namespace LanaDelSsh;
 
@@ -23,8 +21,6 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            DisableAvaloniaDataAnnotationValidation();
-
             // Compose services
             var settingsService = new SettingsService();
             var connectionStorageService = new ConnectionStorageService();
@@ -82,13 +78,5 @@ public partial class App : Application
                 _       => ThemeVariant.Default
             };
         }
-    }
-
-    private void DisableAvaloniaDataAnnotationValidation()
-    {
-        var dataValidationPluginsToRemove =
-            BindingPlugins.DataValidators.OfType<DataAnnotationsValidationPlugin>().ToArray();
-        foreach (var plugin in dataValidationPluginsToRemove)
-            BindingPlugins.DataValidators.Remove(plugin);
     }
 }

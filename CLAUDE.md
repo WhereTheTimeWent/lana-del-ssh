@@ -114,10 +114,10 @@ Delta packages are generated automatically — the workflow downloads the previo
 
 | Package | Purpose |
 |---|---|
-| `Avalonia 11.3.12` + `Avalonia.Themes.Fluent` | UI framework with Fluent theme |
-| `CommunityToolkit.Mvvm 8.4.1` | MVVM source generation |
-| `MessageBox.Avalonia 3.3.1.1` | Cross-platform message boxes |
-| `Velopack 0.0.1298` | Installer + auto-update framework |
+| `Avalonia 12.1.1` + `Avalonia.Themes.Fluent` | UI framework with Fluent theme |
+| `CommunityToolkit.Mvvm 8.4.2` | MVVM source generation |
+| `MessageBox.Avalonia 12.0.0` | Cross-platform message boxes |
+| `Velopack 1.2.0` | Installer + auto-update framework |
 
 ## Code Conventions
 

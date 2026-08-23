@@ -39,7 +39,7 @@
                 <TextBlock Classes="label"
                            Text="{Binding Source={x:Static loc:Loc.Instance}, Path=ConnectionEdit_Host}"/>
                 <TextBox Text="{Binding Host}"
-                         Watermark="user@host"/>
+                         PlaceholderText="user@host"/>
             </DockPanel>
             <TextBlock Classes="validationError"
                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=QuickConnect_ValidationError}"

@@ -68,7 +68,7 @@
             <TextBlock Classes="sectionLabel"
                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=Settings_LinuxTerminal}"/>
             <TextBox Text="{Binding LinuxTerminal}"
-                     Watermark="{Binding Source={x:Static loc:Loc.Instance}, Path=Settings_LinuxTerminal_Placeholder}"/>
+                     PlaceholderText="{Binding Source={x:Static loc:Loc.Instance}, Path=Settings_LinuxTerminal_Placeholder}"/>
         </StackPanel>
 
         <!-- Connections File -->
@@ -83,7 +83,7 @@
             <Grid ColumnDefinitions="*,6,Auto">
                 <TextBox Grid.Column="0"
                          Text="{Binding ConnectionsFolder}"
-                         Watermark="{Binding Source={x:Static loc:Loc.Instance}, Path=Settings_ConnectionsFile_Placeholder}">
+                         PlaceholderText="{Binding Source={x:Static loc:Loc.Instance}, Path=Settings_ConnectionsFile_Placeholder}">
                     <TextBox.InnerRightContent>
                         <Button Classes="clearField"
                                 Content="✕"

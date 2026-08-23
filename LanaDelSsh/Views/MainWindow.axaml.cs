@@ -25,6 +25,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         Loaded += OnLoaded;
         SetupDragDrop();
+        SetupListKeys();
         SetupPortInput();
     }
 
@@ -362,6 +363,15 @@ public partial class MainWindow : Window
         await dialog.ShowDialog(this);
     }
 
+    // Avalonia 12 lets ListBoxItem consume Enter for selection and marks the event
+    // handled, so a plain KeyDown="..." on the ListBox never sees it. Subscribing with
+    // handledEventsToo keeps Enter-to-connect working when an item has keyboard focus.
+    private void SetupListKeys()
+    {
+        var listBox = this.FindControl<ListBox>("ConnectionListBox");
+        listBox?.AddHandler(KeyDownEvent, OnListBoxKeyDown, handledEventsToo: true);
+    }
+
     // ─── Drag and Drop ───────────────────────────────────────────────────────
 
     private void SetupDragDrop()
@@ -379,6 +389,8 @@ public partial class MainWindow : Window
     private bool _isDragging;
     private Avalonia.Point _dragStartPoint;
     private long _dragPressTimestamp;
+    // The press that may turn into a drag - DoDragDropAsync needs the original press event
+    private PointerPressedEventArgs? _dragTrigger;
 
     // Minimum time the pointer must be held before movement counts as a drag (ms).
     private const int DragMinHoldMs = 150;
@@ -390,6 +402,7 @@ public partial class MainWindow : Window
         _dragStartPoint = e.GetPosition(sender as Control);
         _dragPressTimestamp = Stopwatch.GetTimestamp();
         _isDragging = false;
+        _dragTrigger = e;
 
         var listBox = sender as ListBox;
         if (listBox is null) return;
@@ -400,11 +413,12 @@ public partial class MainWindow : Window
     {
         _dragFromIndex = -1;
         _isDragging = false;
+        _dragTrigger = null;
     }
 
     private async void OnListPointerMoved(object? sender, PointerEventArgs e)
     {
-        if (_dragFromIndex < 0 || _isDragging) return;
+        if (_dragFromIndex < 0 || _isDragging || _dragTrigger is null) return;
 
         // Require the pointer to have been held long enough to distinguish drag from a quick click
         var elapsedMs = (Stopwatch.GetTimestamp() - _dragPressTimestamp)
@@ -420,7 +434,7 @@ public partial class MainWindow : Window
         var data = new DataTransfer();
         data.Add(DataTransferItem.Create(format, _dragFromIndex.ToString()));
 
-        await DragDrop.DoDragDropAsync(e, data, DragDropEffects.Move);
+        await DragDrop.DoDragDropAsync(_dragTrigger, data, DragDropEffects.Move);
     }
 
     private void OnListDragOver(object? sender, DragEventArgs e)

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using LanaDelSsh.ViewModels;
@@ -8,6 +9,7 @@ using MsBox.Avalonia;
 using MsBox.Avalonia.Dto;
 using MsBox.Avalonia.Models;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
@@ -121,6 +123,8 @@ public partial class MainWindow : Window
             await ConnectSafeAsync(() => Vm.SavedConnections.ConnectCommand.ExecuteAsync(null), () => Vm.SavedConnections.LastLaunchedProcess);
         else if (e.Key == Key.Delete && Vm?.SavedConnections.SelectedConnection is not null)
             await OnDeleteAsync();
+        else if (CopyGestures.Any(g => g.Matches(e)))
+            await CopyCommandAsync();
     }
 
     private async void OnListBoxDoubleTapped(object? sender, TappedEventArgs e)
@@ -295,6 +299,36 @@ public partial class MainWindow : Window
         await box.ShowWindowDialogAsync(this);
     }
 
+    private async void OnCopyCommandClick(object? sender, RoutedEventArgs e)
+    {
+        await CopyCommandAsync();
+        FocusListBox();
+    }
+
+    private async Task CopyCommandAsync()
+    {
+        if (Vm?.SavedConnections.GetSelectedSshCommand() is not { } command) return;
+        try
+        {
+            if (Clipboard is null) throw new InvalidOperationException("No clipboard available");
+            await Clipboard.SetTextAsync(command);
+        }
+        catch (Exception)
+        {
+            // Another application can lock the clipboard; without a hint the old content would be pasted unnoticed
+            var loc = Localization.Loc.Instance;
+            var box = MessageBoxManager.GetMessageBoxCustom(new MessageBoxCustomParams
+            {
+                ContentTitle = loc.Error_Clipboard_Title,
+                ContentMessage = loc.Error_Clipboard_Message,
+                Icon = MsBox.Avalonia.Enums.Icon.Error,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                ButtonDefinitions = [new ButtonDefinition { Name = loc.Error_Ok, IsDefault = true }]
+            });
+            await box.ShowWindowDialogAsync(this);
+        }
+    }
+
     private void OnPingClick(object? sender, RoutedEventArgs e)
     {
         if (Vm?.SavedConnections.SelectedConnection is null) return;
@@ -370,7 +404,12 @@ public partial class MainWindow : Window
     {
         var listBox = this.FindControl<ListBox>("ConnectionListBox");
         listBox?.AddHandler(KeyDownEvent, OnListBoxKeyDown, handledEventsToo: true);
+        CopyCommandMenuItem.InputGesture = CopyGestures.FirstOrDefault();
     }
+
+    /// <summary>The platform's copy shortcuts, e.g. Ctrl+C on Windows and Cmd+C on macOS.</summary>
+    private IReadOnlyList<KeyGesture> CopyGestures =>
+        Application.Current?.PlatformSettings?.HotkeyConfiguration.Copy ?? [];
 
     // ─── Drag and Drop ───────────────────────────────────────────────────────
 

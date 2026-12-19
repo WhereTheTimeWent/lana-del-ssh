@@ -45,6 +45,7 @@ public partial class Loc : ObservableObject
     public string SavedConnections_Connect => S("SavedConnections_Connect");
     public string SavedConnections_Ping => S("SavedConnections_Ping");
     public string SavedConnections_ConnectKeepOpen => S("SavedConnections_ConnectKeepOpen");
+    public string SavedConnections_CopyCommand => S("SavedConnections_CopyCommand");
     public string SavedConnections_RemoveFromKnownHosts => S("SavedConnections_RemoveFromKnownHosts");
     public string Connect_QuickExitTitle => S("Connect_QuickExitTitle");
     public string Connect_QuickExitMessage => S("Connect_QuickExitMessage");
@@ -101,5 +102,7 @@ public partial class Loc : ObservableObject
     // Error dialogs
     public string Error_NoTerminal_Title => S("Error_NoTerminal_Title");
     public string Error_NoTerminal_Message => S("Error_NoTerminal_Message");
+    public string Error_Clipboard_Title => S("Error_Clipboard_Title");
+    public string Error_Clipboard_Message => S("Error_Clipboard_Message");
     public string Error_Ok => S("Error_Ok");
 }

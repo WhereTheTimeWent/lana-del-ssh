@@ -26,6 +26,22 @@ public class SavedConnectionsViewModelTests
     private static SshConnectionViewModel Conn(string name, string host = "user@host") =>
         new(new SshConnection { Name = name, Host = host, Port = 22 });
 
+    // --- GetSelectedSshCommand ---
+
+    [Fact]
+    public void GetSelectedSshCommand_NullWithoutSelection()
+    {
+        Assert.Null(CreateVm().GetSelectedSshCommand());
+    }
+
+    [Fact]
+    public void GetSelectedSshCommand_ContainsPortButNoHostKeyOption()
+    {
+        var vm = CreateVm();
+        vm.SelectedConnection = new(new SshConnection { Name = "a", Host = "user@host", Port = 222 });
+        Assert.Equal("ssh -p 222 user@host", vm.GetSelectedSshCommand());
+    }
+
     // --- FilteredConnections ---
 
     [Fact]

@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using LanaDelSsh.Models;
+using LanaDelSsh.Services;
 using System;
 
 namespace LanaDelSsh.ViewModels;
@@ -16,7 +17,11 @@ public partial class SshConnectionViewModel : ViewModelBase
     private string _host;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PortArgument))]
     private int _port;
+
+    /// <summary>The ssh port option shown in the list; empty for the default port.</summary>
+    public string PortArgument => SshCommand.GetPortArgument(Port);
 
     private readonly Guid _id;
     public Guid Id => _id;

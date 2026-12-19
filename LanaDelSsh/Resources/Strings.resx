@@ -80,6 +80,9 @@
   <data name="SavedConnections_ConnectKeepOpen" xml:space="preserve">
     <value>Connect (keep open)</value>
   </data>
+  <data name="SavedConnections_CopyCommand" xml:space="preserve">
+    <value>Copy SSH command</value>
+  </data>
   <data name="SavedConnections_RemoveFromKnownHosts" xml:space="preserve">
     <value>Remove from known__hosts</value>
   </data>
@@ -238,6 +241,12 @@ Tips:
   </data>
   <data name="Error_NoTerminal_Message" xml:space="preserve">
     <value>No terminal emulator could be found on your system. You can specify a custom terminal in Settings.</value>
+  </data>
+  <data name="Error_Clipboard_Title" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Error_Clipboard_Message" xml:space="preserve">
+    <value>The SSH command could not be copied because the clipboard is not accessible.</value>
   </data>
   <data name="Error_Ok" xml:space="preserve">
     <value>OK</value>

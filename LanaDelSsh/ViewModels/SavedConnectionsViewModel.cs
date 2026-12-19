@@ -94,6 +94,10 @@ public partial class SavedConnectionsViewModel : ViewModelBase
         _sshLaunchService.ConnectKeepOpen(SelectedConnection.Host, SelectedConnection.Port, settings);
     }
 
+    /// <summary>The ssh command for the selected connection. Leaves out the host key setting, which is local to this app.</summary>
+    public string? GetSelectedSshCommand() =>
+        SelectedConnection is null ? null : SshCommand.Build(SelectedConnection.Host, SelectedConnection.Port);
+
     [RelayCommand]
     private void Ping()
     {

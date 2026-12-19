@@ -133,6 +133,10 @@
 							<MenuItem Header="{Binding Source={x:Static loc:Loc.Instance}, Path=SavedConnections_ConnectKeepOpen}"
 									  IsEnabled="{Binding HasSelection}"
 									  Click="OnConnectKeepOpenClick"/>
+							<MenuItem x:Name="CopyCommandMenuItem"
+									  Header="{Binding Source={x:Static loc:Loc.Instance}, Path=SavedConnections_CopyCommand}"
+									  IsEnabled="{Binding HasSelection}"
+									  Click="OnCopyCommandClick"/>
 							<MenuItem Header="{Binding Source={x:Static loc:Loc.Instance}, Path=SavedConnections_Ping}"
 									  IsEnabled="{Binding HasSelection}"
 									  Click="OnPingClick"/>
@@ -148,12 +152,21 @@
 
 					<ListBox.ItemTemplate>
 						<DataTemplate x:DataType="vm:SshConnectionViewModel">
-							<TextBlock FontSize="12" TextTrimming="CharacterEllipsis">
-								<Run Text="{Binding Name}" FontWeight="SemiBold"/>
-								<Run Text=" · "/>
-								<Run Text="{Binding Host}"
-									 Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
-							</TextBlock>
+							<!-- Port is docked first so that long entries trim name and host, never the port -->
+							<DockPanel HorizontalAlignment="Left">
+								<TextBlock DockPanel.Dock="Right"
+										   FontSize="12"
+										   Margin="4,0,0,0"
+										   Text="{Binding PortArgument}"
+										   IsVisible="{Binding PortArgument, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+										   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+								<TextBlock FontSize="12" TextTrimming="CharacterEllipsis">
+									<Run Text="{Binding Name}" FontWeight="SemiBold"/>
+									<Run Text=" · "/>
+									<Run Text="{Binding Host}"
+										 Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+								</TextBlock>
+							</DockPanel>
 						</DataTemplate>
 					</ListBox.ItemTemplate>
 				</ListBox>

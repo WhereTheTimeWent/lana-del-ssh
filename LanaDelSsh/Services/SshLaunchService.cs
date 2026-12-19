@@ -10,7 +10,7 @@ public class SshLaunchService : ISshLaunchService
 {
     public Process? Connect(string host, int port, AppSettings settings)
     {
-        var command = $"ssh {BuildSshArgs(host, port, settings)}";
+        var command = SshCommand.Build(host, port, settings.IgnoreCertificates);
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             return Process.Start(WindowsTerminal.CreateStartInfo($"/c {command}"));
@@ -27,7 +27,7 @@ public class SshLaunchService : ISshLaunchService
 
     public void ConnectKeepOpen(string host, int port, AppSettings settings)
     {
-        var command = $"ssh {BuildSshArgs(host, port, settings)}";
+        var command = SshCommand.Build(host, port, settings.IgnoreCertificates);
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
@@ -41,15 +41,6 @@ public class SshLaunchService : ISshLaunchService
         {
             LaunchLinuxTerminal(command, keepOpen: true, settings.LinuxTerminal);
         }
-    }
-
-    private static string BuildSshArgs(string host, int port, AppSettings settings)
-    {
-        var portArg = port != 22 ? $" -p {port}" : string.Empty;
-        var strictArg = settings.IgnoreCertificates
-            ? " -o StrictHostKeyChecking=no"
-            : string.Empty;
-        return $"{host}{portArg}{strictArg}";
     }
 
     private static void LaunchMacTerminal(string command, bool keepOpen)

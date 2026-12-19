@@ -36,4 +36,18 @@ public class SshConnectionViewModelTests
         Assert.Equal("user@new", result.Host);
         Assert.Equal(8022, result.Port);
     }
+
+    [Fact]
+    public void PortArgument_UpdatesWhenPortChanges()
+    {
+        var vm = new SshConnectionViewModel(new SshConnection { Name = "x", Host = "a@b", Port = 22 });
+        Assert.Equal(string.Empty, vm.PortArgument);
+
+        var changed = false;
+        vm.PropertyChanged += (_, e) => changed |= e.PropertyName == nameof(vm.PortArgument);
+        vm.Port = 222;
+
+        Assert.True(changed);
+        Assert.Equal("-p 222", vm.PortArgument);
+    }
 }

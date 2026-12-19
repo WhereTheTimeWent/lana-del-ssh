@@ -80,6 +80,9 @@
   <data name="SavedConnections_ConnectKeepOpen" xml:space="preserve">
     <value>Verbinden (offen lassen)</value>
   </data>
+  <data name="SavedConnections_CopyCommand" xml:space="preserve">
+    <value>SSH-Befehl kopieren</value>
+  </data>
   <data name="SavedConnections_RemoveFromKnownHosts" xml:space="preserve">
     <value>Aus known__hosts entfernen</value>
   </data>
@@ -238,6 +241,12 @@ Hinweise:
   </data>
   <data name="Error_NoTerminal_Message" xml:space="preserve">
     <value>Kein Terminal-Emulator gefunden. In den Einstellungen lässt sich ein Terminal hinterlegen.</value>
+  </data>
+  <data name="Error_Clipboard_Title" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Error_Clipboard_Message" xml:space="preserve">
+    <value>Der SSH-Befehl konnte nicht kopiert werden, weil die Zwischenablage nicht erreichbar ist.</value>
   </data>
   <data name="Error_Ok" xml:space="preserve">
     <value>OK</value>

@@ -108,16 +108,22 @@ git tag -a v1.2.3 -m "v1.2.3"
 git push origin v1.2.3
 ```
 
+### Publishing a test release
+
+Push a tag with a suffix, e.g. `v1.2.0-beta.1`. The workflow marks the GitHub Release as a pre-release, which installed apps ignore (`GithubSource(..., prerelease: false)`). Testers install it manually via the Setup file; they receive the final version (`v1.2.0`) through the normal auto-update.
+
+### Delta packages
+
 Delta packages are generated automatically — the workflow downloads the previous release's `.nupkg` before packing.
 
 ## Key Dependencies
 
 | Package | Purpose |
 |---|---|
-| `Avalonia 12.1.1` + `Avalonia.Themes.Fluent` | UI framework with Fluent theme |
+| `Avalonia 12.2.2` + `Avalonia.Themes.Fluent` | UI framework with Fluent theme |
 | `CommunityToolkit.Mvvm 8.4.2` | MVVM source generation |
-| `MessageBox.Avalonia 12.0.0` | Cross-platform message boxes |
-| `Velopack 1.2.0` | Installer + auto-update framework |
+| `MessageBox.Avalonia 12.1.0` | Cross-platform message boxes |
+| `Velopack 1.2.161` | Installer + auto-update framework |
 
 ## Code Conventions
 

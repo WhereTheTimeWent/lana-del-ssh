@@ -125,5 +125,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ github.ref_name }}
+          # Tags with a suffix (e.g. "v1.2.0-beta.1") become pre-releases, which installed apps ignore
+          prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: true   # Appends auto-generated changelog from commits
           files: all-releases/*

@@ -11,8 +11,44 @@ permissions:
   contents: write
 
 jobs:
+  # ── Job 0: Read the release notes from the tag message ─────────────────────
+  # Tag with: git tag -a v1.2.3 --cleanup=whitespace -F RELEASE_NOTES.md
+  # Read via API because actions/checkout replaces the annotated tag with a plain one.
+  notes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Read tag message
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          touch notes.md
+          read -r type sha < <(gh api "repos/$GH_REPO/git/ref/tags/$GITHUB_REF_NAME" --jq '.object.type + " " + .object.sha')
+          if [ "$type" = "tag" ]; then
+            gh api "repos/$GH_REPO/git/tags/$sha" --jq .message > notes.md
+          fi
+
+          # A message that only repeats the version (git tag -m "v1.2.3") counts as "no notes"
+          if [ -z "$(grep -vxF "$GITHUB_REF_NAME" notes.md | tr -d '[:space:]')" ]; then
+            : > notes.md
+          fi
+
+          # Stop before the builds if a final version has no notes; they are optional for pre-releases
+          if [ ! -s notes.md ] && [[ "$GITHUB_REF_NAME" != *-* ]]; then
+            echo "::error::The tag message contains no release notes"
+            exit 1
+          fi
+
+      - name: Upload release notes
+        uses: actions/upload-artifact@v7
+        with:
+          name: notes
+          path: notes.md
+
   # ── Job 1: Build and pack on each platform ─────────────────────────────────
   build:
+    needs: notes
     strategy:
       matrix:
         include:
@@ -115,9 +151,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Download release notes
+        uses: actions/download-artifact@v8
+        with:
+          name: notes
+
+      # The changelog link compares with the last final version, so it also covers changes from pre-releases
+      - name: Find previous version
+        id: previous
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=$(gh release list --exclude-drafts --exclude-pre-releases --json tagName \
+            --jq 'map(.tagName | select(. != env.GITHUB_REF_NAME)) | first // ""')
+          echo "TAG=$tag" >> "$GITHUB_OUTPUT"
+
       - name: Download all artifacts
         uses: actions/download-artifact@v8
         with:
+          pattern: releases-*
           path: all-releases
           merge-multiple: true   # Merge into one directory instead of subdirectories
 
@@ -127,5 +180,7 @@ jobs:
           name: ${{ github.ref_name }}
           # Tags with a suffix (e.g. "v1.2.0-beta.1") become pre-releases, which installed apps ignore
           prerelease: ${{ contains(github.ref_name, '-') }}
-          generate_release_notes: true   # Appends auto-generated changelog from commits
+          body_path: notes.md
+          generate_release_notes: true   # Appends the changelog link to the notes
+          previous_tag: ${{ steps.previous.outputs.TAG }}
           files: all-releases/*

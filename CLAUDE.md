@@ -103,14 +103,19 @@ The app uses [Velopack](https://velopack.io) for installation and auto-updates. 
 Releases are fully automated via `.github/workflows/release.yml`. Pushing a version tag triggers builds for all platforms (win-x64, win-arm64, osx-arm64, osx-x64, linux-x64, linux-arm64) natively on GitHub-hosted runners, packs with Velopack, and creates a GitHub Release with all artifacts.
 
 ```bash
-# Optionally create RELEASE_NOTES.md (ignored by git) for a custom release description
-git tag -a v1.2.3 -m "v1.2.3"
+# Write the release notes to RELEASE_NOTES.md (ignored by git), then pass them along as the tag message
+git tag -a v1.2.3 --cleanup=whitespace -F RELEASE_NOTES.md
 git push origin v1.2.3
 ```
 
+- `--cleanup=whitespace` is required: by default git drops all lines starting with `#`, i.e. the Markdown headings.
+- The workflow reads the tag message via the GitHub API, uses it as the release text and appends a changelog link that compares with the last final version.
+- A final version without notes stops before the builds. To fix that, delete the tag locally and on GitHub and tag again.
+- Release notes are in English, plain and factual: a short list of what changed for users, no marketing tone, no bold lead-in sentences.
+
 ### Publishing a test release
 
-Push a tag with a suffix, e.g. `v1.2.0-beta.1`. The workflow marks the GitHub Release as a pre-release, which installed apps ignore (`GithubSource(..., prerelease: false)`). Testers install it manually via the Setup file; they receive the final version (`v1.2.0`) through the normal auto-update.
+Push a tag with a suffix, e.g. `v1.2.0-beta.1`. Release notes are optional here (`git tag -a v1.2.0-beta.1 -m "v1.2.0-beta.1"`). The workflow marks the GitHub Release as a pre-release, which installed apps ignore (`GithubSource(..., prerelease: false)`). Testers install it manually via the Setup file; they receive the final version (`v1.2.0`) through the normal auto-update.
 
 ### Delta packages
 

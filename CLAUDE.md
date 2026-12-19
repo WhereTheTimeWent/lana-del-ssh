@@ -92,6 +92,8 @@ When the user selects a new folder in Settings, `SettingsDialog.axaml.cs` decide
 - **macOS**: writes a temp shell script, opens with `Terminal.app`
 - **Linux**: tries `x-terminal-emulator`, `gnome-terminal`, `xfce4-terminal`, `konsole`, `xterm` in order
 
+Started from the Start menu shortcut, the app runs in the install folder. A child process that inherits it keeps the folder locked, and updates fail for as long as it runs. `WindowsTerminal` therefore sets a working directory, and `Program.Main` sets the app's own to the user profile, which covers the browser that opens a link.
+
 ## Releasing (Velopack)
 
 The app uses [Velopack](https://velopack.io) for installation and auto-updates. Updates are distributed via GitHub Releases. The installed app silently checks for updates on startup (`MainWindowViewModel.CheckForUpdatesAsync`) and downloads them in the background; the update is applied automatically on the next launch via Velopack's auto-apply-on-startup.
@@ -100,7 +102,7 @@ The app uses [Velopack](https://velopack.io) for installation and auto-updates. 
 
 ### Publishing a release
 
-Releases are fully automated via `.github/workflows/release.yml`. Pushing a version tag triggers builds for all platforms (win-x64, win-arm64, osx-arm64, osx-x64, linux-x64, linux-arm64) natively on GitHub-hosted runners, packs with Velopack, and creates a GitHub Release with all artifacts.
+Releases are fully automated via `.github/workflows/release.yml`. Pushing a version tag runs the tests, then triggers builds for all platforms (win-x64, win-arm64, osx-arm64, osx-x64, linux-x64, linux-arm64) natively on GitHub-hosted runners, packs with Velopack, and creates a GitHub Release with all artifacts.
 
 ```bash
 # Write the release notes to RELEASE_NOTES.md (ignored by git), then pass them along as the tag message

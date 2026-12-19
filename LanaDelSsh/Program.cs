@@ -20,6 +20,10 @@ internal sealed class Program
         if (!acquired)
             return;
 
+        // The browser that opens a link inherits the working directory, which is the install folder
+        // when started from the Start menu shortcut. Firefox would keep that folder locked for updates.
+        Environment.CurrentDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
         try
         {
             BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);

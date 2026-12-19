@@ -46,9 +46,26 @@ jobs:
           name: notes
           path: notes.md
 
-  # ── Job 1: Build and pack on each platform ─────────────────────────────────
-  build:
+  # ── Job 1: Run the tests ───────────────────────────────────────────────────
+  test:
     needs: notes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.x"
+
+      - name: Run tests
+        run: dotnet test LanaDelSsh.Tests/LanaDelSsh.Tests.csproj -c Release
+
+  # ── Job 2: Build and pack on each platform ─────────────────────────────────
+  build:
+    needs: test
     strategy:
       matrix:
         include:
@@ -145,7 +162,7 @@ jobs:
           name: releases-${{ matrix.rid }}
           path: Releases/${{ matrix.rid }}/*
 
-  # ── Job 2: Create GitHub Release ───────────────────────────────────────────
+  # ── Job 3: Create GitHub Release ───────────────────────────────────────────
   release:
     needs: build   # Wait until all build jobs have succeeded
     runs-on: ubuntu-latest

@@ -13,12 +13,7 @@ public class SshLaunchService : ISshLaunchService
         var command = $"ssh {BuildSshArgs(host, port, settings)}";
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            return Process.Start(new ProcessStartInfo
-            {
-                FileName = "cmd.exe",
-                Arguments = $"/c {command}",
-                UseShellExecute = true
-            });
+            return Process.Start(WindowsTerminal.CreateStartInfo($"/c {command}"));
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {
@@ -36,12 +31,7 @@ public class SshLaunchService : ISshLaunchService
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = "cmd.exe",
-                Arguments = $"/k {command}",
-                UseShellExecute = true
-            });
+            Process.Start(WindowsTerminal.CreateStartInfo($"/k {command}"));
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {

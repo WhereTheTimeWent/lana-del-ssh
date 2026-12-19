@@ -15,12 +15,7 @@ public class PingService : IPingService
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
             // ping /t = continuous ping on Windows
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = "cmd.exe",
-                Arguments = $"/c ping /t {target}",
-                UseShellExecute = true
-            });
+            Process.Start(WindowsTerminal.CreateStartInfo($"/c ping /t {target}"));
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {

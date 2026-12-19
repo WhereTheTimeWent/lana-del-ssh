@@ -109,7 +109,7 @@ git push origin v1.2.3
 ```
 
 - `--cleanup=whitespace` is required: by default git drops all lines starting with `#`, i.e. the Markdown headings.
-- The workflow reads the tag message via the GitHub API, uses it as the release text and appends a changelog link that compares with the last final version.
+- The workflow reads the tag message via the GitHub API, uses it as the release text and appends a download table and a changelog link that compares with the last final version.
 - A final version without notes stops before the builds. To fix that, delete the tag locally and on GitHub and tag again.
 - Release notes are in English, plain and factual: a short list of what changed for users, no marketing tone, no bold lead-in sentences.
 
